@@ -52,42 +52,30 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
-// Таск для запуска только тестов с тегом "small"
-tasks.register('smallTests', Test) {
+task uiTest(type: Test) {
     useJUnitPlatform {
-        includeTags 'small'
+        def tag = System.getProperty("tag")
+        // если тэг указан - запускаем ui + тэг тест
+        // если нет - только ui
+        if (tag != null && !tag.isBlank()) {
+            includeTags("UI & ${tag}")
+        } else {
+            includeTags("UI")
+        }
     }
-    testLogging {
-        events "passed", "skipped", "failed"
-    }
+    systemProperties(System.getProperties())
 }
 
-// Таск для запуска только тестов с тегом "big"
-tasks.register('bigTests', Test) {
+task apiTest(type: Test) {
     useJUnitPlatform {
-        includeTags 'big'
+        def tag = System.getProperty("tag")
+        // если тэг указан - запускаем ui + тэг тест
+        // если нет - только ui
+        if (tag != null && !tag.isBlank()) {
+            includeTags("API & ${tag}")
+        } else {
+            includeTags("API")
+        }
     }
-    testLogging {
-        events "passed", "skipped", "failed"
-    }
-}
-
-// Таск для запуска только позитивных тестов
-tasks.register('positiveTests', Test) {
-    useJUnitPlatform {
-        includeTags 'POSITIVE'
-    }
-    testLogging {
-        events "passed", "skipped", "failed"
-    }
-}
-
-// Таск для запуска только негативных тестов (на будущее, когда добавишь)
-tasks.register('negativeTests', Test) {
-    useJUnitPlatform {
-        includeTags 'NEGATIVE'
-    }
-    testLogging {
-        events "passed", "skipped", "failed"
-    }
+    systemProperties(System.getProperties())
 }

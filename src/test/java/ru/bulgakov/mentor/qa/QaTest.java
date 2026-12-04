@@ -21,8 +21,8 @@ public class QaTest extends TestBase {
     @Severity(SeverityLevel.CRITICAL)
     @Owner("Bleed1nSilence")
     @Link("TASK-1")
-    @Tag("POSITIVE")
-    @Tag("big")
+    //@Tag("POSITIVE")
+    //@Tag("big")
     void mentoringPriceShouldBe47000Test() {
         open("https://ya.ru",YandexSearchPage.class)
                 .search("bulgakov qa")
@@ -43,8 +43,8 @@ public class QaTest extends TestBase {
     @Severity(SeverityLevel.NORMAL)
     @Owner("Bleed1nSilence")
     @Link("TASK-2")
-    @Tag("POSITIVE")
-    @Tag("small")
+    //@Tag("POSITIVE")
+    //@Tag("small")
     void twitchSearchShouldFindGameTest(String expectedGameName){
 
         // Тест-кейс - проверить, что на сайте Твич, на странице игры верно указано название самой игры.
@@ -67,8 +67,8 @@ public class QaTest extends TestBase {
     @Severity(SeverityLevel.MINOR)
     @Owner("Bleed1nSilence")
     @Link("TASK-3")
-    @Tag("NEGATIVE")
-    @Tag("small")
+    //@Tag("NEGATIVE")
+    //@Tag("small")
     void twitchSearchShouldFindIncorrectGameTest(String expectedGameName){
 
         // Тест-кейс - проверить, что на сайте Твич, на странице игры неверно указано название самой игры.

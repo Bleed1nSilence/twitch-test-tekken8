@@ -16,7 +16,7 @@ public class RegistrationTest extends TestBase {
 
     @Test
     @Owner("Bleed1nSilence")
-    @Tag("positive")
+    //@Tag("positive")
     @Severity(SeverityLevel.CRITICAL)
     @Epic("Авторизация")
     @Feature("Регистрация")
