@@ -32,6 +32,7 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testImplementation 'com.codeborne:selenide:7.18.2'
     testImplementation 'net.datafaker:datafaker:2.7.0'
+    testImplementation("org.aeonbits.owner:owner:1.0.12")
 }
 
 test {
@@ -41,6 +42,9 @@ test {
     testLogging {
         events "passed", "skipped", "failed"
         showStandardStreams = true
+
+        useJUnitPlatform()
+        systemProperties(System.getProperties())
     }
 }
 
