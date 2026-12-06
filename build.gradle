@@ -53,6 +53,10 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 task uiTest(type: Test) {
+
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+
     useJUnitPlatform {
         def tag = System.getProperty("tag")
         // если тэг указан - запускаем ui + тэг тест
@@ -67,6 +71,10 @@ task uiTest(type: Test) {
 }
 
 task apiTest(type: Test) {
+
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+
     useJUnitPlatform {
         def tag = System.getProperty("tag")
         // если тэг указан - запускаем ui + тэг тест
