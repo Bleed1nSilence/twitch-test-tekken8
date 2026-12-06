@@ -43,6 +43,7 @@ public class LoginTest extends TestBase {
         }
 
         @Test
+        @Tags({@Tag("UI"), @Tag("positive")})
         @DisplayName("Успешный вход с валидными данными")
         @Severity(SeverityLevel.CRITICAL)
         @Owner("Bleed1nSIlence")
@@ -63,7 +64,8 @@ public class LoginTest extends TestBase {
     }
 
 
-       @ParameterizedTest(name = "Авторизация с невалидным email: {0}")
+    @Tags({@Tag("UI"), @Tag("negative")})
+    @ParameterizedTest(name = "Авторизация с невалидным email: {0}")
        @CsvFileSource(resources = "/email.csv")
        @DisplayName("Проверка валидации невалидного email")
        @Severity(SeverityLevel.NORMAL)

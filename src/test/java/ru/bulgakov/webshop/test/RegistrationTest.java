@@ -4,6 +4,7 @@ import io.qameta.allure.*;
 import net.datafaker.Faker;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
 import ru.bulgakov.webshop.TestBase;
 import ru.bulgakov.webshop.pages.WsWelcomePage;
@@ -24,6 +25,7 @@ public class RegistrationTest extends TestBase {
     @Link("TASK-120")
     @DisplayName("Успешная регистрация нового пользователя")
     @Description("Создаем нового пользователя со случайными данными через интерфейс")
+    @Tags({@Tag("UI"), @Tag("positive")})
     void registrationTest() {
         String password = faker.harryPotter().character() + faker.number().positive();
         String email = faker.internet().emailAddress();

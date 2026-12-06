@@ -2,9 +2,7 @@ package ru.bulgakov.webshop.test;
 
 import io.qameta.allure.*;
 import net.datafaker.Faker;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import ru.bulgakov.webshop.TestBase;
 import ru.bulgakov.webshop.pages.*;
 import ru.bulgakov.webshop.steps.AuthSteps;
@@ -29,6 +27,7 @@ public class CartTest extends TestBase {
     }
 
     @Test
+    @Tags({@Tag("UI"), @Tag("positive")})
     @DisplayName("Добавление товара в корзину с изменением количества и процессора")
     @Severity(SeverityLevel.BLOCKER)
     @Owner("Bleed1nSilence")
